@@ -10,3 +10,147 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+@layer components {
+
+  /* ─── Layout ─────────────────────────────────────────── */
+
+  /* Page-width container */
+  .layout {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Narrower container for prose/content pages */
+  .layout-narrow {
+    @apply max-w-3xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Narrow hero text column */
+  .prose-narrow {
+    @apply max-w-2xl;
+  }
+
+  /* Standard section vertical rhythm */
+  .section {
+    @apply py-20;
+  }
+
+
+  /* ─── Typography ─────────────────────────────────────── */
+
+  .h1 {
+    @apply text-4xl sm:text-5xl font-bold leading-tight;
+  }
+  .h2 {
+    @apply text-3xl font-bold text-gray-900;
+  }
+  .h3 {
+    @apply text-2xl font-bold text-gray-900;
+  }
+  .body-lg {
+    @apply text-lg text-gray-600 leading-relaxed;
+  }
+  /* Standard paragraph */
+  .body {
+    @apply text-base text-gray-600 leading-relaxed;
+  }
+  /* Secondary / supporting text (bios, captions, section intros) */
+  .body-sm {
+    @apply text-sm text-gray-500 leading-relaxed;
+  }
+
+
+  /* ─── Buttons ────────────────────────────────────────── */
+
+  /* Base button shape — all variants extend this */
+  .btn {
+    @apply px-8 py-3.5 rounded-full font-semibold transition-colors inline-flex items-center gap-2;
+  }
+  /* Filled sky-blue — primary CTA */
+  .btn-primary {
+    @apply btn bg-sky-600 hover:bg-sky-700 text-white;
+  }
+  /* White fill — for use on dark/image backgrounds */
+  .btn-white {
+    @apply btn bg-white text-sky-900 hover:bg-sky-50 shadow-lg;
+  }
+  /* Outline — for use on dark/image backgrounds */
+  .btn-ghost {
+    @apply btn border-2 border-white/70 text-white hover:bg-white/10;
+  }
+
+
+  /* ─── Cards & boxes ──────────────────────────────────── */
+
+  /* White card with border and shadow */
+  .card {
+    @apply bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden;
+  }
+
+  /* Sky-tinted info/callout box */
+  .callout {
+    @apply bg-sky-50 rounded-2xl p-8 border border-sky-100;
+  }
+
+
+  /* ─── Alert ──────────────────────────────────────────── */
+
+  .alert {
+    @apply bg-amber-50 border border-amber-200 rounded-2xl p-6 flex gap-4 items-start;
+  }
+  .alert-icon {
+    @apply w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0 mt-0.5;
+  }
+
+
+  /* ─── Forms ──────────────────────────────────────────── */
+
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 mb-1.5;
+  }
+  .form-input {
+    @apply w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition;
+  }
+  .form-textarea {
+    @apply form-input resize-none;
+  }
+
+
+  /* ─── Icon badge ─────────────────────────────────────── */
+
+  /* Square container for small icons (contact rows, etc.) */
+  .icon-badge {
+    @apply w-10 h-10 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0;
+  }
+
+
+  /* ─── Site header ────────────────────────────────────── */
+
+  .site-header {
+    @apply sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm;
+  }
+  .nav-bar {
+    @apply flex items-center justify-between h-16;
+  }
+  .nav-desktop {
+    @apply hidden md:flex items-center gap-8;
+  }
+  .nav-mobile {
+    @apply md:hidden bg-white border-t border-gray-100 px-6 py-5 flex flex-col gap-4;
+  }
+
+
+  /* ─── Site footer ────────────────────────────────────── */
+
+  .site-footer {
+    @apply bg-sky-50 text-gray-700 border-t border-sky-100;
+  }
+  .footer-link {
+    @apply text-sky-600 hover:text-sky-700 transition-colors;
+  }
+  .footer-bottom {
+    @apply mt-10 pt-6 border-t border-sky-100 text-center text-sm text-gray-400;
+  }
+
+}
