@@ -6,7 +6,7 @@ export default function Header() {
   return (
     <header>
       <div className="layout pt-4 pb-2 sm:py-5 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-        <Link to="/" className="flex items-center gap-2 font-semibold text-lg sm:text-xl tracking-tight text-brand-deep">
+        <Link to="/" className="brand flex items-center gap-2 font-semibold text-lg sm:text-xl tracking-tight text-brand-deep">
           <Figure className="w-9 h-9 text-brand-logo" />
           {clinic.name}
         </Link>

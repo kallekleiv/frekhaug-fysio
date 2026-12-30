@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Figtree', 'system-ui', 'sans-serif'],
+        sans: ['Figtree Variable', 'system-ui', 'sans-serif'],
       },
       colors: {
         ink: '#20302a',

@@ -1,14 +1,12 @@
-import { Link } from 'react-router-dom'
 import Figure from '../components/Figure'
 import { clinic } from '../content/clinic'
-import { privateStaff } from '../content/staff'
 
 export default function Home() {
   return (
     <>
       <section className="bg-brand-deep text-white md:grid md:grid-cols-2">
         <div className="relative overflow-hidden flex items-center px-5 sm:px-8 py-14 md:py-24 md:min-h-[36rem] xl:pl-[calc((100vw-72rem)/2+2rem)]">
-          <Figure className="absolute -right-24 -bottom-24 w-[30rem] text-white/[0.05]" />
+          <Figure className="figure-in absolute -right-24 -bottom-24 w-[30rem] text-white/[0.05]" />
           <div className="relative max-w-lg">
             <h1>{clinic.name}</h1>
             <p className="mt-5 text-brand-light">
@@ -68,30 +66,6 @@ export default function Home() {
             </p>
           </div>
         </div>
-      </section>
-
-      <section className="layout py-14 sm:py-20">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-          <h2>Våre ansatte</h2>
-          <Link to="/ansatte" className="link">Se alle ansatte</Link>
-        </div>
-        <ul className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-8 sm:gap-6">
-          {privateStaff
-            .filter((p) => p.image)
-            .map((p) => (
-              <li key={p.name}>
-                <img
-                  src={p.image}
-                  alt=""
-                  width={800}
-                  height={1036}
-                  loading="lazy"
-                  className="w-full aspect-[4/5] object-cover object-top rounded-lg"
-                />
-                <p className="mt-3 font-semibold leading-snug">{p.name}</p>
-              </li>
-            ))}
-        </ul>
       </section>
     </>
   )
