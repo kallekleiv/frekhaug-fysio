@@ -45,11 +45,6 @@ export const privateStaff: StaffMember[] = [
     bio: 'Solveig er ansvarlig for Trygg rygg-programmet. Hun jobber helprivat uten avtale med Helfo på ettermiddag og kveld, og tilbyr timebestilling i PasientSky.',
     link: { to: '/trygg-rygg', label: 'Les om Trygg rygg' },
   },
-  {
-    name: 'Ingvild Bergan Martinsen',
-    title: 'Fysioterapeut · Vikar',
-    bio: 'Ingvild er vikar for Tora ut året 2026, og har driftsavtale med Alver kommune og Helfo.',
-  },
 ]
 
 export const municipalStaff: StaffMember[] = [

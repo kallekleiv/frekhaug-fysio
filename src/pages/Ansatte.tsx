@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { asset } from '../asset'
 import Figure from '../components/Figure'
 import PageTitle from '../components/PageTitle'
 import { privateStaff, municipalStaff, type StaffMember } from '../content/staff'
@@ -43,7 +44,7 @@ function StaffList({ people }: { people: StaffMember[] }) {
           <div className="w-28 sm:w-full shrink-0 self-start aspect-[4/5] rounded-lg overflow-hidden">
             {p.image ? (
               <img
-                src={p.image}
+                src={asset(p.image)}
                 alt=""
                 width={800}
                 height={1036}

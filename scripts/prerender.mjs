@@ -1,18 +1,21 @@
 // Runs after the Vite build. Writes finished HTML for every page, so that Facebook,
 // iMessage and other link previews can read the site without running JavaScript.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { render, pages, notFound, redirects, clinicJsonLd, SITE_URL } from '../dist-ssr/entry-server.js'
+import { render, pages, notFound, redirects, clinicJsonLd, SITE_URL, asset } from '../dist-ssr/entry-server.js'
 
 const template = await readFile('dist/index.html', 'utf8')
 if (!template.includes('<!--head-->') || !template.includes('<!--app-->')) {
   throw new Error('index.html must contain <!--head--> and <!--app-->')
 }
 
+// On the temporary github.io address, keep search engines away: the real site is SITE_URL.
+const temporary = asset('/') !== '/'
+
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 function head({ path, title, description }) {
   const tags = [`<title>${escape(title)}</title>`, `<meta name="description" content="${escape(description)}" />`]
-  if (path === notFound.path) return [...tags, '<meta name="robots" content="noindex" />'].join('\n    ')
+  if (path === notFound.path || temporary) return [...tags, '<meta name="robots" content="noindex" />'].join('\n    ')
   tags.push(
     `<link rel="canonical" href="${SITE_URL}${path}" />`,
     '<meta property="og:type" content="website" />',
@@ -47,9 +50,9 @@ for (const [from, to] of Object.entries(redirects)) {
     <meta charset="UTF-8" />
     <title>Siden er flyttet</title>
     <link rel="canonical" href="${SITE_URL}${to}" />
-    <meta http-equiv="refresh" content="0; url=${to}" />
+    <meta http-equiv="refresh" content="0; url=${asset(to)}" />
   </head>
-  <body><a href="${to}">Siden er flyttet hit</a></body>
+  <body><a href="${asset(to)}">Siden er flyttet hit</a></body>
 </html>
 `
   )

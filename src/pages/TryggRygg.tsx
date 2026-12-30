@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import PageTitle from '../components/PageTitle'
 
 export default function TryggRygg() {
@@ -26,14 +27,14 @@ export default function TryggRygg() {
         {/* aspect-video also crops away the black bars at the sides of these photos. */}
         <div className="grid gap-5">
           <img
-            src="/images/tryggrygg_1.webp"
+            src={asset('/images/tryggrygg_1.webp')}
             alt="Hofteløft på matte i treningsrommet"
             width={1600}
             height={738}
             className="w-full aspect-video object-cover rounded-lg"
           />
           <img
-            src="/images/tryggrygg_2.webp"
+            src={asset('/images/tryggrygg_2.webp')}
             alt="Øvelse på alle fire med strakt arm og bein"
             width={1200}
             height={554}
