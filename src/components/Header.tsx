@@ -12,14 +12,14 @@ export default function Header() {
       : 'text-gray-600 hover:text-sky-700 transition-colors'
 
   return (
-    <header className="site-header">
+    <header className="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
       <div className="layout">
-        <div className="nav-bar">
+        <div className="flex items-center justify-between h-16">
           <Link to="/" className="text-sky-600 font-semibold text-base leading-tight">
             Frekhaug<br />Fysioterapisenter
           </Link>
 
-          <nav className="nav-desktop">
+          <nav className="hidden md:flex items-center gap-8">
             <NavLink to="/" end className={linkClass}>Hjem</NavLink>
             <NavLink to="/trygg-rygg" className={linkClass}>Trygg rygg</NavLink>
             <NavLink to="/ansatte" className={linkClass}>Våre ansatte</NavLink>
@@ -28,7 +28,7 @@ export default function Header() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary text-sm"
+              className="bg-sky-600 hover:bg-sky-700 text-white px-5 py-2 rounded-full text-sm font-medium transition-colors"
             >
               Book time
             </a>
@@ -53,11 +53,20 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="nav-mobile">
+        <div className="md:hidden bg-white border-t border-gray-100 px-6 py-5 flex flex-col gap-4">
           <NavLink to="/" end className={linkClass} onClick={() => setOpen(false)}>Hjem</NavLink>
           <NavLink to="/trygg-rygg" className={linkClass} onClick={() => setOpen(false)}>Trygg rygg</NavLink>
           <NavLink to="/ansatte" className={linkClass} onClick={() => setOpen(false)}>Våre ansatte</NavLink>
           <NavLink to="/kontakt" className={linkClass} onClick={() => setOpen(false)}>Kontakt</NavLink>
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-sky-600 hover:bg-sky-700 text-white text-center px-5 py-2.5 rounded-full text-sm font-medium transition-colors"
+            onClick={() => setOpen(false)}
+          >
+            Book time på Pasientsky
+          </a>
         </div>
       )}
     </header>

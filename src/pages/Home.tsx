@@ -22,7 +22,7 @@ export default function Home() {
             <h1 className="h1 text-white mb-6">
               Velkommen til Frekhaug Fysioterapisenter
             </h1>
-            <p className="body-lg text-sky-100 mb-10 max-w-xl">
+            <p className="body text-sky-100 mb-10 max-w-xl">
               Med god erfaring og solid kompetanse tilbyr vi unik behandling tilpasset deg.
             </p>
             <div className="flex flex-wrap gap-4">
@@ -72,11 +72,11 @@ export default function Home() {
             <div>
               <span className="text-sky-500 text-sm font-semibold tracking-wider uppercase">Om oss</span>
               <h2 className="h2 mt-2">Fysioterapi i Frekhaug, Alver kommune</h2>
-              <p className="body-lg mt-5">
+              <p className="body mt-5">
                 Frekhaug Fysioterapisenter holder til på Frekhaug, i Alver kommune. Med god erfaring
                 og solid kompetanse er vi i stand til å tilby våre kunder unik behandling.
               </p>
-              <p className="body-lg mt-5">
+              <p className="body mt-5">
                 Som bedrift er vi opptatt av å ivareta dine behov som kunde. Vi jobber målrettet for
                 å være gode på det vi driver med, og møter enhver utfordring med en positiv holdning.
               </p>
@@ -93,7 +93,7 @@ export default function Home() {
                   to="/ansatte"
                   className="text-sky-600 hover:text-sky-700 px-4 py-3 font-medium transition-colors inline-flex items-center gap-1"
                 >
-                  Møt teamet <ChevronRightIcon className="w-4 h-4" />
+                  Våre ansatte <ChevronRightIcon className="w-4 h-4" />
                 </Link>
               </div>
             </div>

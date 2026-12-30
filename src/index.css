@@ -47,9 +47,6 @@ body {
   .h3 {
     @apply text-2xl font-bold text-gray-900;
   }
-  .body-lg {
-    @apply text-lg text-gray-600 leading-relaxed;
-  }
   /* Standard paragraph */
   .body {
     @apply text-base text-gray-600 leading-relaxed;

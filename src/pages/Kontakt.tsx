@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import PageHero from '../components/PageHero'
-import { ClockIcon, MapPinIcon, MailIcon, CalendarIcon, CheckIcon, PhoneIcon } from '../components/Icons'
+import { ClockIcon, MapPinIcon, MailIcon, CheckIcon, PhoneIcon } from '../components/Icons'
 
 // Sign up at formspree.io, create a form, and replace YOUR_FORM_ID with your form's ID
 const FORMSPREE_ID = 'YOUR_FORM_ID'
@@ -90,16 +90,6 @@ export default function Kontakt() {
                   </table>
                 </ContactRow>
 
-                <ContactRow icon={<CalendarIcon className="w-5 h-5" />} label="Timebestilling">
-                  <a
-                    href="https://my.pasientsky.no/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sky-600 hover:text-sky-700 transition-colors"
-                  >
-                    Book time via PasientSky →
-                  </a>
-                </ContactRow>
               </div>
 
               <div className="rounded-2xl overflow-hidden shadow-md border border-gray-200 h-64">
