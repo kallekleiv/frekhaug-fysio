@@ -8,7 +8,7 @@ export default function Ansatte() {
   return (
     <>
       <PageTitle title="Våre ansatte">
-        Private og kommunale fysioterapeuter som holder til på Frekhaug Fysioterapisenter.
+        Vi er private og kommunale fysioterapeuter som jobber på Frekhaug Fysioterapisenter.
       </PageTitle>
 
       <section className="layout py-14 sm:py-20">
@@ -43,7 +43,7 @@ function StaffList({ people }: { people: StaffMember[] }) {
     <ul className="mt-8 sm:mt-10 grid gap-x-8 gap-y-8 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {people.map((p) => (
         <li key={p.name} className="flex gap-5 sm:block">
-          <div className="w-28 sm:w-full shrink-0 self-start aspect-[4/5] rounded-lg overflow-hidden">
+          <div className="w-28 sm:w-full shrink-0 self-start aspect-[4/5] rounded-2xl overflow-hidden">
             {p.image ? (
               <img
                 src={asset(p.image)}

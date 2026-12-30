@@ -11,9 +11,9 @@ export default function Home() {
           <div className="relative max-w-lg">
             <h1>{clinic.name}</h1>
             <p className="mt-5 text-brand-light">
-              Vi holder til på Frekhaug i Alver kommune, og har god erfaring og solid kompetanse. Vi
-              tilbyr timebestilling og videokonsultasjon gjennom PasientSky. Du trenger ikke henvisning
-              fra lege.
+              Velkommen til oss på Frekhaug! Vi har god erfaring og solid kompetanse, og hjelper deg
+              gjerne. Du kan bestille time eller videokonsultasjon i PasientSky, og du trenger ikke
+              henvisning fra lege.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -31,7 +31,7 @@ export default function Home() {
           </div>
         </div>
         {/* Fades once through the two extra photos and then rests on the first (see index.css). */}
-        <div className="relative overflow-hidden aspect-[3/2] md:aspect-auto">
+        <div className="relative overflow-hidden aspect-[3/2] rounded-tl-[4rem] md:aspect-auto md:rounded-tl-[9rem]">
           <img
             src={asset('/images/behandling.webp')}
             alt="Fysioterapeut behandler en pasient"
@@ -58,7 +58,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-brand-pale">
+      <section className="bg-brand-pale flex-grow">
         <div className="layout py-12 sm:py-16 grid gap-10 md:grid-cols-3">
           <div>
             <h2>Åpningstider</h2>

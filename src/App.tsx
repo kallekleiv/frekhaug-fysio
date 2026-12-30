@@ -12,7 +12,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col font-sans">
       <PageChange />
       <Header />
-      <main className="flex-grow">
+      <main className="flex-grow flex flex-col">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/trygg-rygg" element={<TryggRygg />} />

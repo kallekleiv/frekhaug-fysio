@@ -25,7 +25,7 @@
     @apply text-brand-link underline decoration-brand-logo/50 decoration-2 underline-offset-4 hover:decoration-brand-link transition-colors;
   }
   .button {
-    @apply inline-flex items-center justify-center min-h-[52px] px-7 rounded-lg font-semibold transition-colors;
+    @apply inline-flex items-center justify-center min-h-[52px] px-7 rounded-full font-semibold transition-colors;
   }
   .nav-link {
     @apply inline-flex items-center min-h-[44px] text-base font-medium underline decoration-transparent decoration-2 underline-offset-8 hover:text-brand-link transition-colors;
