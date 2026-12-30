@@ -12,8 +12,7 @@ export default function Home() {
             <h1>{clinic.name}</h1>
             <p className="mt-5 text-brand-light">
               Velkommen til oss på Frekhaug! Vi har god erfaring og solid kompetanse, og hjelper deg
-              gjerne. Du kan bestille time eller videokonsultasjon i PasientSky, og du trenger ikke
-              henvisning fra lege.
+              gjerne. Du kan bestille time eller videokonsultasjon i PasientSky.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
