@@ -1,59 +1,63 @@
 import { Link } from 'react-router-dom'
+import Figure from '../components/Figure'
+import PageTitle from '../components/PageTitle'
 import { privateStaff, municipalStaff, type StaffMember } from '../content/staff'
 
 export default function Ansatte() {
   return (
-    <div className="page">
-      <h1>Våre ansatte</h1>
+    <>
+      <PageTitle title="Våre ansatte" />
 
-      <section className="mt-12">
+      <section className="layout py-14 sm:py-20">
         <h2>Private fysioterapeuter</h2>
         <StaffList people={privateStaff} />
       </section>
 
-      <section className="mt-16 pt-12 border-t border-gray-200">
-        <h2>Kommunale fysioterapeuter</h2>
-        <p className="mt-2 max-w-2xl">
-          Kommunale fysioterapeuter som har Frekhaug Fysioterapisenter som base.{' '}
-          <a
-            href="https://www.alver.kommune.no/artikkel/fysioterapi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link"
-          >
-            Les mer hos Alver kommune
-          </a>
-        </p>
-        <StaffList people={municipalStaff} />
+      <section className="bg-brand-pale">
+        <div className="layout py-14 sm:py-20">
+          <h2>Kommunale fysioterapeuter</h2>
+          <p className="mt-3 max-w-2xl">
+            Kommunale fysioterapeuter som har Frekhaug Fysioterapisenter som base.{' '}
+            <a
+              href="https://www.alver.kommune.no/artikkel/fysioterapi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              Les mer hos Alver kommune
+            </a>
+          </p>
+          <StaffList people={municipalStaff} />
+        </div>
       </section>
-    </div>
+    </>
   )
 }
 
+// Rows on phones, columns with larger portraits from tablet size.
 function StaffList({ people }: { people: StaffMember[] }) {
   return (
-    <ul className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
+    <ul className="mt-8 sm:mt-10 grid gap-x-8 gap-y-8 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {people.map((p) => (
-        <li key={p.name} className="flex gap-5">
-          {p.image ? (
-            <img
-              src={p.image}
-              alt=""
-              width={800}
-              height={1036}
-              className="w-24 h-[7.75rem] sm:w-28 sm:h-36 shrink-0 object-cover rounded-md"
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="w-24 h-[7.75rem] sm:w-28 sm:h-36 shrink-0 rounded-md bg-gray-100 text-gray-500 text-xl flex items-center justify-center"
-            >
-              {initials(p.name)}
-            </div>
-          )}
-          <div className="min-w-0 text-base">
-            <h3 className="text-lg font-semibold text-gray-900">{p.name}</h3>
-            <p className="text-gray-600">{p.title}</p>
+        <li key={p.name} className="flex gap-5 sm:block">
+          <div className="w-28 sm:w-full shrink-0 self-start aspect-[4/5] rounded-lg overflow-hidden">
+            {p.image ? (
+              <img
+                src={p.image}
+                alt=""
+                width={800}
+                height={1036}
+                className="w-full h-full object-cover object-top"
+              />
+            ) : (
+              <div className="w-full h-full bg-brand-light flex items-center justify-center">
+                <Figure className="w-1/2 text-brand-logo" />
+              </div>
+            )}
+          </div>
+          <div className="min-w-0 text-base sm:mt-4">
+            <h3 className="text-lg sm:text-xl font-semibold leading-snug">{p.name}</h3>
+            <p className="text-brand-link font-medium">{p.title}</p>
             {p.bio && <p className="mt-2">{p.bio}</p>}
             {p.link && (
               <Link to={p.link.to} className="link mt-2 inline-block">
@@ -65,10 +69,4 @@ function StaffList({ people }: { people: StaffMember[] }) {
       ))}
     </ul>
   )
-}
-
-// First and last name: "Ingvild Bergan Martinsen" becomes "IM".
-function initials(name: string) {
-  const parts = name.split(' ')
-  return parts[0][0] + parts[parts.length - 1][0]
 }

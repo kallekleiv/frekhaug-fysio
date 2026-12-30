@@ -4,36 +4,33 @@
 
 @layer base {
   body {
-    @apply bg-white text-gray-700 text-base sm:text-lg !leading-relaxed antialiased;
+    @apply bg-white text-ink text-base sm:text-lg !leading-relaxed antialiased;
   }
   h1 {
-    @apply text-3xl sm:text-4xl font-semibold tracking-tight !leading-tight text-gray-900;
+    @apply text-4xl sm:text-5xl font-semibold tracking-tight !leading-[1.08];
   }
   h2 {
-    @apply text-xl font-semibold text-gray-900;
+    @apply text-2xl sm:text-3xl font-semibold tracking-tight !leading-tight text-brand-deep;
   }
   :focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-sky-800;
+    @apply outline outline-2 outline-offset-4 outline-current;
   }
 }
 
 @layer components {
   .layout {
-    @apply w-full max-w-5xl mx-auto px-5 sm:px-8;
-  }
-  .page {
-    @apply layout py-12 sm:py-20;
+    @apply w-full max-w-6xl mx-auto px-5 sm:px-8;
   }
   .link {
-    @apply text-sky-800 underline decoration-sky-800/30 underline-offset-4 hover:decoration-sky-800 transition-colors;
+    @apply text-brand-link underline decoration-brand-logo/50 decoration-2 underline-offset-4 hover:decoration-brand-link transition-colors;
   }
   .button {
-    @apply inline-flex items-center min-h-[48px] px-6 rounded-md bg-sky-800 hover:bg-sky-900 text-white font-medium transition-colors;
+    @apply inline-flex items-center justify-center min-h-[52px] px-7 rounded-lg font-semibold transition-colors;
   }
   .nav-link {
-    @apply inline-flex items-center min-h-[44px] text-base text-gray-600 hover:text-gray-900 underline decoration-transparent decoration-2 underline-offset-8 transition-colors;
+    @apply inline-flex items-center min-h-[44px] text-base font-medium underline decoration-transparent decoration-2 underline-offset-8 hover:text-brand-link transition-colors;
   }
   .nav-link[aria-current='page'] {
-    @apply text-gray-900 decoration-sky-800;
+    @apply text-brand-link decoration-brand-logo;
   }
 }

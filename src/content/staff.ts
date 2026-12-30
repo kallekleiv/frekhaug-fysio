@@ -2,7 +2,7 @@
 //
 // Legge til en person: kopier en blokk fra { til }, og endre teksten mellom fnuttene.
 // Fjerne en person: slett hele blokken, fra { til og med },
-// Bilde er valgfritt. Uten "image" vises initialene i stedet.
+// Bilde er valgfritt. Uten "image" vises figuren fra logoen i stedet.
 // Nye bilder legges i public/images. Bruk helst bilder som er rundt 800 piksler brede.
 // Lenke er valgfritt. Legg til link: { to: '/side', label: 'Tekst på lenken' } for å vise en lenke under teksten.
 
