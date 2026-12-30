@@ -1,15 +1,10 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
 export default function NotFound() {
-  useEffect(() => {
-    document.title = 'Side ikke funnet – Frekhaug Fysioterapisenter'
-  }, [])
-
   return (
     <section className="relative min-h-[80vh] flex items-center">
       <div className="absolute inset-0">
-        <img src="/images/frontpage_alt.jpg" alt="" className="w-full h-full object-cover" />
+        <img src="/images/frontpage_alt.webp" alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-sky-900/65" />
       </div>
 

@@ -40,7 +40,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          © {new Date().getFullYear()} Frekhaug Fysioterapisenter. Alle rettigheter forbeholdt.
+          © Frekhaug Fysioterapisenter. Alle rettigheter forbeholdt.
         </div>
       </div>
     </footer>

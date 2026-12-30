@@ -1,23 +1,18 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ClockIcon, PhoneIcon, MapPinIcon, ChevronRightIcon } from '../components/Icons'
 
 const BOOKING_URL = 'https://my.pasientsky.no/'
 
 export default function Home() {
-  useEffect(() => {
-    document.title = 'Frekhaug Fysioterapisenter'
-  }, [])
-
   return (
     <>
       {/* Hero */}
       <section className="relative flex items-center py-24 lg:py-36">
         <div className="absolute inset-0">
-          <img src="/images/frontpage.jpg" alt="" className="w-full h-full object-cover" />
+          <img src="/images/frontpage.webp" alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-sky-950/45" />
         </div>
-        <div className="layout relative">
+        <div className="layout relative w-full">
           <div className="prose-narrow">
             <h1 className="h1 text-white mb-6">
               Velkommen til Frekhaug Fysioterapisenter
@@ -98,7 +93,7 @@ export default function Home() {
               </div>
             </div>
             <img
-              src="/images/treningsrom.jpg"
+              src="/images/treningsrom.webp"
               alt="Treningsrom ved Frekhaug Fysioterapisenter"
               className="rounded-2xl shadow-xl w-full object-cover h-96"
             />

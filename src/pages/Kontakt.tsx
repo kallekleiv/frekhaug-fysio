@@ -1,52 +1,20 @@
-import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import PageHero from '../components/PageHero'
-import { ClockIcon, MapPinIcon, MailIcon, CheckIcon, PhoneIcon } from '../components/Icons'
-
-// Sign up at formspree.io, create a form, and replace YOUR_FORM_ID with your form's ID
-const FORMSPREE_ID = 'YOUR_FORM_ID'
-
-type FormStatus = 'idle' | 'sending' | 'sent' | 'error'
+import { ClockIcon, MapPinIcon, MailIcon, PhoneIcon } from '../components/Icons'
 
 export default function Kontakt() {
-  useEffect(() => {
-    document.title = 'Kontakt oss – Frekhaug Fysioterapisenter'
-  }, [])
-
-  const [status, setStatus] = useState<FormStatus>('idle')
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setStatus('sending')
-    const data = new FormData(e.currentTarget)
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
-      })
-      if (res.ok) {
-        setStatus('sent')
-        ;(e.target as HTMLFormElement).reset()
-      } else {
-        setStatus('error')
-      }
-    } catch {
-      setStatus('error')
-    }
-  }
-
   return (
     <>
       <PageHero
         title="Kontakt oss"
-        subtitle="Ring oss, send en melding, eller kom innom. Vi er her mandag til fredag."
+        subtitle="Ring oss, send en e-post, eller kom innom. Vi er her mandag til fredag."
       />
 
       <section className="section bg-white">
         <div className="layout">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
 
-            {/* Left: info + map */}
+            {/* Contact details */}
             <div className="space-y-8">
               <h2 className="h3">Finn oss</h2>
               <div className="space-y-5">
@@ -91,91 +59,18 @@ export default function Kontakt() {
                 </ContactRow>
 
               </div>
-
-              <div className="rounded-2xl overflow-hidden shadow-md border border-gray-200 h-64">
-                <iframe
-                  src="https://maps.google.com/maps?q=Havnevegen+28,+5918+Frekhaug,+Norway&output=embed"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  title="Kart over Frekhaug Fysioterapisenter"
-                />
-              </div>
             </div>
 
-            {/* Right: form */}
-            <div>
-              <h2 className="h3 mb-6">Send oss en melding</h2>
-
-              {status === 'sent' ? (
-                <div className="callout text-center">
-                  <div className="w-12 h-12 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center mx-auto mb-4">
-                    <CheckIcon className="w-6 h-6" />
-                  </div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-2">Meldingen er sendt!</h3>
-                  <p className="text-gray-500">Vi tar kontakt med deg så snart vi kan.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div>
-                    <label htmlFor="name" className="form-label">
-                      Navn <span className="text-red-400">*</span>
-                    </label>
-                    <input
-                      id="name" name="name" type="text" required
-                      placeholder="Ola Nordmann"
-                      className="form-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="phone" className="form-label">Telefon</label>
-                    <input
-                      id="phone" name="phone" type="tel"
-                      placeholder="900 00 000"
-                      className="form-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="email" className="form-label">
-                      E-post <span className="text-red-400">*</span>
-                    </label>
-                    <input
-                      id="email" name="email" type="email" required
-                      placeholder="ola@eksempel.no"
-                      className="form-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="form-label">
-                      Melding <span className="text-red-400">*</span>
-                    </label>
-                    <textarea
-                      id="message" name="message" required rows={5}
-                      placeholder="Hva kan vi hjelpe deg med?"
-                      className="form-textarea"
-                    />
-                  </div>
-
-                  {status === 'error' && (
-                    <p className="text-red-500 text-sm">
-                      Noe gikk galt. Prøv igjen eller ring oss på 56 97 88 88.
-                    </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className="w-full bg-sky-600 hover:bg-sky-700 disabled:bg-sky-400 text-white py-3.5 rounded-xl font-semibold transition-colors"
-                  >
-                    {status === 'sending' ? 'Sender...' : 'Send melding'}
-                  </button>
-                </form>
-              )}
+            <div className="rounded-2xl overflow-hidden shadow-md border border-gray-200 h-80 lg:h-full lg:min-h-96">
+              <iframe
+                src="https://maps.google.com/maps?q=Havnevegen+28,+5918+Frekhaug,+Norway&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                title="Kart over Frekhaug Fysioterapisenter"
+              />
             </div>
           </div>
         </div>
@@ -189,9 +84,9 @@ function ContactRow({
   label,
   children,
 }: {
-  icon: React.ReactNode
+  icon: ReactNode
   label: string
-  children: React.ReactNode
+  children: ReactNode
 }) {
   return (
     <div className="flex gap-4">

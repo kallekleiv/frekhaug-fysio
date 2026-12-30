@@ -1,16 +1,10 @@
-import { useEffect } from 'react'
-
 export default function TryggRygg() {
-  useEffect(() => {
-    document.title = 'Trygg rygg - Frekhaug Fysioterapisenter'
-  }, [])
-
   return (
     <>
       <section className="relative bg-gradient-to-br from-sky-950 via-sky-900 to-sky-800 py-24">
         <div className="absolute inset-0">
           <img
-            src="/images/tryggrygg_1.jpeg"
+            src="/images/tryggrygg_1.webp"
             alt=""
             className="w-full h-full object-cover opacity-20"
           />
@@ -56,12 +50,12 @@ export default function TryggRygg() {
 
           <div className="mt-10 grid grid-cols-2 gap-4">
             <img
-              src="/images/tryggrygg_1.jpeg"
+              src="/images/tryggrygg_1.webp"
               alt="Trygg rygg gruppe"
               className="rounded-2xl w-full h-52 object-cover"
             />
             <img
-              src="/images/tryggrygg_2.jpeg"
+              src="/images/tryggrygg_2.webp"
               alt="Trygg rygg trening"
               className="rounded-2xl w-full h-52 object-cover"
             />
