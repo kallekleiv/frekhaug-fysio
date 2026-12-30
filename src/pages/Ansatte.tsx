@@ -7,7 +7,9 @@ import { privateStaff, municipalStaff, type StaffMember } from '../content/staff
 export default function Ansatte() {
   return (
     <>
-      <PageTitle title="Våre ansatte" />
+      <PageTitle title="Våre ansatte">
+        Private og kommunale fysioterapeuter som holder til på Frekhaug Fysioterapisenter.
+      </PageTitle>
 
       <section className="layout py-14 sm:py-20">
         <h2>Private fysioterapeuter</h2>
@@ -23,7 +25,7 @@ export default function Ansatte() {
               href="https://www.alver.kommune.no/artikkel/fysioterapi"
               target="_blank"
               rel="noopener noreferrer"
-              className="link"
+              className="link whitespace-nowrap"
             >
               Les mer hos Alver kommune
             </a>

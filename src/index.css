@@ -35,6 +35,30 @@
   }
 }
 
+/* First photo, knee, arm, and back to the first. Runs once, 20 seconds.
+   Nothing moves, so this also runs for people who prefer reduced motion. */
+.hero-photo-2,
+.hero-photo-3 {
+  opacity: 0;
+  animation: 20s ease-in-out 1 both;
+}
+.hero-photo-2 {
+  animation-name: hero-photo-2;
+}
+.hero-photo-3 {
+  animation-name: hero-photo-3;
+}
+@keyframes hero-photo-2 {
+  0%, 25% { opacity: 0; }
+  33%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+@keyframes hero-photo-3 {
+  0%, 50% { opacity: 0; }
+  58%, 80% { opacity: 1; }
+  90%, 100% { opacity: 0; }
+}
+
 /* Small movements, only for people who have not asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
   /* The large figure leaps into place once when a page opens. */

@@ -2,13 +2,6 @@ import { asset } from '../asset'
 import Figure from '../components/Figure'
 import { clinic } from '../content/clinic'
 
-const rooms = [
-  { image: '/images/inngang.webp', alt: 'Inngangen med rød dør og husnummer 28' },
-  { image: '/images/venterom.webp', alt: 'Venterommet med stoler og bøker' },
-  { image: '/images/treningsrom.webp', alt: 'Treningsrommet med apparater og ribbevegg' },
-  { image: '/images/lekerom.webp', alt: 'Leker til barn' },
-]
-
 export default function Home() {
   return (
     <>
@@ -37,13 +30,32 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <img
-          src={asset('/images/behandling.webp')}
-          alt="Fysioterapeut behandler en pasient"
-          width={2000}
-          height={1176}
-          className="w-full aspect-[3/2] md:aspect-auto md:h-full object-cover object-[40%_50%]"
-        />
+        {/* Fades once through the two extra photos and then rests on the first (see index.css). */}
+        <div className="relative overflow-hidden aspect-[3/2] md:aspect-auto">
+          <img
+            src={asset('/images/behandling.webp')}
+            alt="Fysioterapeut behandler en pasient"
+            width={2000}
+            height={1176}
+            className="absolute inset-0 w-full h-full object-cover object-[40%_50%]"
+          />
+          <img
+            src={asset('/images/behandling_kne.webp')}
+            alt=""
+            width={1800}
+            height={1100}
+            loading="lazy"
+            className="hero-photo-2 absolute inset-0 w-full h-full object-cover object-[45%_50%]"
+          />
+          <img
+            src={asset('/images/behandling_arm.webp')}
+            alt=""
+            width={1800}
+            height={1014}
+            loading="lazy"
+            className="hero-photo-3 absolute inset-0 w-full h-full object-cover object-[55%_50%]"
+          />
+        </div>
       </section>
 
       <section className="bg-brand-pale">
@@ -75,24 +87,6 @@ export default function Home() {
             </p>
           </div>
         </div>
-      </section>
-
-      <section className="layout py-14 sm:py-20">
-        <h2>Lokalene</h2>
-        <ul className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-          {rooms.map((r) => (
-            <li key={r.image}>
-              <img
-                src={asset(r.image)}
-                alt={r.alt}
-                width={800}
-                height={1067}
-                loading="lazy"
-                className="w-full aspect-[3/4] object-cover rounded-lg"
-              />
-            </li>
-          ))}
-        </ul>
       </section>
     </>
   )

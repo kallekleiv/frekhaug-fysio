@@ -5,13 +5,16 @@ export default function TryggRygg() {
   return (
     <>
       <PageTitle title="Trygg rygg">
-        Fysiogruppe for alle som ønsker å øke styrke og bevegelighet i rygg, nakke og hofter.
+        En fysiogruppe for alle som ønsker å øke styrke og bevegelighet i rygg, nakke og hofter.
       </PageTitle>
 
       <div className="layout py-14 sm:py-20 grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
         <div>
-          <p className="rounded-lg bg-brand-light px-5 py-4 font-semibold text-brand-deep">
-            Gruppen har pause og starter opp igjen etter påske 2027.
+          <p className="flex items-center gap-4 rounded-lg bg-amber-200 px-5 py-4 font-semibold text-amber-950">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-7 h-7 shrink-0">
+              <path d="M12 1a11 11 0 100 22 11 11 0 000-22zM8 7h3v10H8zm5 0h3v10h-3z" fillRule="evenodd" />
+            </svg>
+            Gruppen har pause til etter påske 2027.
           </p>
           <p className="mt-8">
             Gruppen samles hver tirsdag etter kl. 18:00. Vi trener under tett veiledning i små
