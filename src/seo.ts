@@ -1,3 +1,5 @@
+import { clinic } from './content/clinic'
+
 export const SITE_URL = 'https://www.frekhaugfysioterapisenter.no'
 
 export type PageMeta = { path: string; title: string; description: string }
@@ -49,16 +51,16 @@ export function metaFor(pathname: string): PageMeta {
 export const clinicJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Physiotherapy',
-  name: 'Frekhaug Fysioterapisenter',
+  name: clinic.name,
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/images/og.jpg`,
-  telephone: '+47 56 97 88 88',
-  email: 'oekalle@online.no',
+  telephone: clinic.phoneHref.replace('tel:', ''),
+  email: clinic.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Havnevegen 28',
-    postalCode: '5918',
-    addressLocality: 'Frekhaug',
+    streetAddress: clinic.street,
+    postalCode: clinic.postalCode,
+    addressLocality: clinic.city,
     addressCountry: 'NO',
   },
   hasMap: 'https://maps.google.com/?cid=10508825296247029210',

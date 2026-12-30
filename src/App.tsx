@@ -12,9 +12,10 @@ export default function App() {
   return (
     <>
       <PageChange />
+      <a href="#innhold" className="skip-link">Hopp til innhold</a>
       <div className="min-h-screen flex flex-col font-sans">
         <Header />
-        <main className="flex-grow">
+        <main id="innhold" tabIndex={-1} className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/trygg-rygg" element={<TryggRygg />} />

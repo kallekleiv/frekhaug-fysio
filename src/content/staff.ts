@@ -4,12 +4,14 @@
 // Fjerne en person: slett hele blokken, fra { til og med },
 // Bilde er valgfritt. Uten "image" vises initialene i stedet.
 // Nye bilder legges i public/images. Bruk helst bilder som er rundt 800 piksler brede.
+// Lenke er valgfritt. Legg til link: { to: '/side', label: 'Tekst på lenken' } for å vise en lenke under teksten.
 
 export type StaffMember = {
   name: string
   title: string
   bio: string
   image?: string
+  link?: { to: string; label: string }
 }
 
 export const privateStaff: StaffMember[] = [
@@ -41,6 +43,7 @@ export const privateStaff: StaffMember[] = [
     name: 'Solveig Rongevær',
     title: 'Fysioterapeut · Ansvarlig Trygg rygg',
     bio: 'Solveig er ansvarlig for Trygg rygg-programmet. Hun jobber helprivat uten avtale med Helfo på ettermiddag og kveld, og tilbyr timebestilling i PasientSky.',
+    link: { to: '/trygg-rygg', label: 'Les om Trygg rygg' },
   },
   {
     name: 'Ingvild Bergan Martinsen',
