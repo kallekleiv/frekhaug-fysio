@@ -11,6 +11,5 @@ export const clinic = {
   hoursDays: 'Mandag–fredag',
   hours: '08:00–16:00',
   bookingUrl: 'https://my.pasientsky.no/',
-  directionsUrl:
-    'https://www.google.com/maps/dir/?api=1&destination=Havnevegen+28%2C+5918+Frekhaug',
+  mapUrl: 'https://maps.google.com/?cid=10508825296247029210',
 }

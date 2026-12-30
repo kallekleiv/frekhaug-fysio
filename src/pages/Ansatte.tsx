@@ -1,54 +1,74 @@
-import PageHero from '../components/PageHero'
-import StaffCard from '../components/StaffCard'
-import CallButton from '../components/CallButton'
-import { MailIcon } from '../components/Icons'
-import { clinic } from '../content/clinic'
-import { privateStaff, municipalStaff } from '../content/staff'
+import { Link } from 'react-router-dom'
+import { privateStaff, municipalStaff, type StaffMember } from '../content/staff'
 
 export default function Ansatte() {
   return (
-    <>
-      <PageHero
-        title="Våre ansatte"
-        subtitle="Dette er fysioterapeutene som jobber ved Frekhaug Fysioterapisenter."
-      />
+    <div className="page">
+      <h1>Våre ansatte</h1>
 
-      <section className="section bg-white">
-        <div className="layout">
-          <h2 className="h3 mb-2">Private fysioterapeuter</h2>
-          <p className="body mb-8">Disse er de private fysioterapeutene som jobber i Frekhaug Fysioterapisenter.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {privateStaff.map((p) => <StaffCard key={p.name} person={p} />)}
-          </div>
-
-          <div className="border-t border-gray-100 mt-14 md:mt-20 pt-14 md:pt-20 reveal">
-            <h2 className="h3 mb-2">Kommunale fysioterapeuter</h2>
-            <p className="body mb-8">Disse kommunale fysioterapeutene har Frekhaug Fysioterapisenter som base.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              {municipalStaff.map((p) => <StaffCard key={p.name} person={p} />)}
-            </div>
-            <a
-              href="https://www.alver.kommune.no/artikkel/fysioterapi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link mt-4"
-            >
-              Les mer hos Alver kommune
-            </a>
-          </div>
-
-          <div className="callout mt-14 md:mt-20 text-center reveal">
-            <h3 className="h3 mb-2">Ta kontakt med oss</h3>
-            <p className="body mb-6">Vi svarer gjerne på spørsmål om behandling og timebestilling.</p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-              <CallButton />
-              <a href={`mailto:${clinic.email}`} className="text-link text-lg">
-                <MailIcon className="w-5 h-5" /> {clinic.email}
-              </a>
-            </div>
-          </div>
-        </div>
+      <section className="mt-12">
+        <h2>Private fysioterapeuter</h2>
+        <StaffList people={privateStaff} />
       </section>
-    </>
+
+      <section className="mt-16 pt-12 border-t border-gray-200">
+        <h2>Kommunale fysioterapeuter</h2>
+        <p className="mt-2 max-w-2xl">
+          Kommunale fysioterapeuter som har Frekhaug Fysioterapisenter som base.{' '}
+          <a
+            href="https://www.alver.kommune.no/artikkel/fysioterapi"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link"
+          >
+            Les mer hos Alver kommune
+          </a>
+        </p>
+        <StaffList people={municipalStaff} />
+      </section>
+    </div>
   )
+}
+
+function StaffList({ people }: { people: StaffMember[] }) {
+  return (
+    <ul className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
+      {people.map((p) => (
+        <li key={p.name} className="flex gap-5">
+          {p.image ? (
+            <img
+              src={p.image}
+              alt=""
+              width={800}
+              height={1036}
+              className="w-24 h-[7.75rem] sm:w-28 sm:h-36 shrink-0 object-cover rounded-md"
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="w-24 h-[7.75rem] sm:w-28 sm:h-36 shrink-0 rounded-md bg-gray-100 text-gray-500 text-xl flex items-center justify-center"
+            >
+              {initials(p.name)}
+            </div>
+          )}
+          <div className="min-w-0 text-base">
+            <h3 className="text-lg font-semibold text-gray-900">{p.name}</h3>
+            <p className="text-gray-600">{p.title}</p>
+            {p.bio && <p className="mt-2">{p.bio}</p>}
+            {p.link && (
+              <Link to={p.link.to} className="link mt-2 inline-block">
+                {p.link.label}
+              </Link>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// First and last name: "Ingvild Bergan Martinsen" becomes "IM".
+function initials(name: string) {
+  const parts = name.split(' ')
+  return parts[0][0] + parts[parts.length - 1][0]
 }

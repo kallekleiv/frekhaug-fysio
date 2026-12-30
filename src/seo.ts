@@ -23,12 +23,6 @@ export const pages: PageMeta[] = [
     title: 'Våre ansatte – Frekhaug Fysioterapisenter',
     description: 'Møt de private og kommunale fysioterapeutene ved Frekhaug Fysioterapisenter.',
   },
-  {
-    path: '/kontakt/',
-    title: 'Kontakt oss – Frekhaug Fysioterapisenter',
-    description:
-      'Telefon 56 97 88 88. Havnevegen 28, 5918 Frekhaug. Åpent mandag til fredag 08:00–16:00.',
-  },
 ]
 
 export const notFound: PageMeta = {
@@ -63,7 +57,7 @@ export const clinicJsonLd = {
     addressLocality: clinic.city,
     addressCountry: 'NO',
   },
-  hasMap: 'https://maps.google.com/?cid=10508825296247029210',
+  hasMap: clinic.mapUrl,
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],

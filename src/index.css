@@ -2,270 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Smooth scrolling only for people who have not asked for less motion. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+@layer base {
+  body {
+    @apply bg-white text-gray-700 text-base sm:text-lg !leading-relaxed antialiased;
   }
-}
-
-body {
-  background: #fff;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* One clear focus ring everywhere. */
-:focus-visible {
-  outline: 3px solid #0369a1; /* sky-700 */
-  outline-offset: 3px;
-}
-/* On dark or coloured backgrounds, a white ring with a dark edge stays visible. */
-.on-dark :focus-visible {
-  outline-color: #fff;
-}
-main:focus {
-  outline: none;
+  h1 {
+    @apply text-3xl sm:text-4xl font-semibold tracking-tight !leading-tight text-gray-900;
+  }
+  h2 {
+    @apply text-xl font-semibold text-gray-900;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-sky-800;
+  }
 }
 
 @layer components {
-
-  /* ─── Layout ─────────────────────────────────────────── */
-
   .layout {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply w-full max-w-5xl mx-auto px-5 sm:px-8;
   }
-  .layout-narrow {
-    @apply max-w-3xl mx-auto px-4 sm:px-6 lg:px-8;
+  .page {
+    @apply layout py-12 sm:py-20;
   }
-  .section {
-    @apply py-14 md:py-20;
+  .link {
+    @apply text-sky-800 underline decoration-sky-800/30 underline-offset-4 hover:decoration-sky-800 transition-colors;
   }
-
-
-  /* ─── Typography ─────────────────────────────────────── */
-
-  .h1 {
-    @apply text-3xl sm:text-4xl md:text-5xl font-bold !leading-tight;
-  }
-  .h2 {
-    @apply text-2xl sm:text-3xl font-bold text-sky-950 leading-tight;
-  }
-  .h3 {
-    @apply text-xl sm:text-2xl font-bold text-sky-950 leading-snug;
-  }
-  .body {
-    @apply text-base text-gray-700 leading-relaxed;
-  }
-
-
-  /* ─── Buttons ────────────────────────────────────────── */
-
-  .btn {
-    @apply px-6 sm:px-7 py-3 min-h-[48px] rounded-full font-semibold text-base transition inline-flex items-center justify-center gap-2;
-  }
-  .btn-primary {
-    @apply btn bg-sky-700 hover:bg-sky-800 text-white;
-  }
-  /* Main phone button: the one big use of door red. */
-  .btn-call {
-    @apply btn bg-door hover:bg-door-dark text-white;
-  }
-  .btn-outline {
-    @apply btn bg-white border-2 border-sky-700 text-sky-700 hover:bg-sky-50;
-  }
-
-  /* Text link with an underline that thickens on hover */
-  .text-link {
-    @apply inline-flex items-center gap-1.5 min-h-[44px] text-sky-700 hover:text-sky-900 font-medium underline underline-offset-4 decoration-1 transition-colors;
-  }
-
-
-  /* ─── Cards & boxes ──────────────────────────────────── */
-
-  .card {
-    @apply bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden;
-  }
-  .callout {
-    @apply bg-sky-50 rounded-2xl p-6 md:p-8 border border-sky-100;
-  }
-
-  .alert {
-    @apply bg-amber-50 border border-amber-200 rounded-2xl p-6 flex gap-4 items-start;
-  }
-  .alert-icon {
-    @apply w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 mt-0.5;
-  }
-
-  .icon-badge {
-    @apply w-10 h-10 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center flex-shrink-0;
-  }
-
-
-  /* ─── Skip link ──────────────────────────────────────── */
-
-  .skip-link {
-    @apply absolute left-4 top-2 z-[60] -translate-y-24 focus:translate-y-0 bg-white text-sky-800 font-semibold px-5 py-3 rounded-full shadow-lg;
-  }
-
-
-  /* ─── Site header ────────────────────────────────────── */
-
-  .site-header {
-    @apply sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm;
-  }
-  .nav-bar {
-    @apply flex items-center justify-between h-16;
-  }
-  .brand {
-    @apply text-sky-800 font-semibold text-base leading-tight rounded-md;
-  }
-  .nav-desktop {
-    @apply hidden md:flex items-center gap-5 lg:gap-7;
+  .button {
+    @apply inline-flex items-center min-h-[48px] px-6 rounded-md bg-sky-800 hover:bg-sky-900 text-white font-medium transition-colors;
   }
   .nav-link {
-    @apply relative inline-flex items-center min-h-[44px] text-gray-700 hover:text-sky-800 font-medium;
-  }
-  .nav-link::after {
-    content: '';
-    @apply absolute left-0 right-0 bottom-1.5 h-0.5 bg-sky-700 origin-left scale-x-0;
-  }
-  .nav-link:hover::after,
-  .nav-link[aria-current='page']::after {
-    @apply scale-x-100;
+    @apply inline-flex items-center min-h-[44px] text-base text-gray-600 hover:text-gray-900 underline decoration-transparent decoration-2 underline-offset-8 transition-colors;
   }
   .nav-link[aria-current='page'] {
-    @apply text-sky-800;
-  }
-  .nav-phone {
-    @apply hidden lg:inline-flex items-center gap-2 min-h-[44px] font-semibold text-sky-800 hover:text-sky-950 whitespace-nowrap;
-  }
-  .nav-cta {
-    @apply btn-primary !min-h-[44px] !px-5 !py-2;
-  }
-  .call-fab {
-    @apply md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-door hover:bg-door-dark text-white transition-colors;
-  }
-  .menu-button {
-    @apply md:hidden relative w-11 h-11 rounded-full text-gray-700 hover:text-sky-800 hover:bg-sky-50 transition-colors;
-  }
-  .menu-bar {
-    @apply absolute left-3 w-5 h-0.5 bg-current rounded-full transition-transform duration-200;
-  }
-  .nav-mobile {
-    @apply md:hidden bg-white border-t border-gray-100 px-4 py-3 flex flex-col gap-1;
-  }
-  .nav-mobile-link {
-    @apply flex items-center min-h-[48px] px-4 rounded-xl text-base font-medium text-gray-800 hover:bg-sky-50;
-  }
-  .nav-mobile-link[aria-current='page'] {
-    @apply bg-sky-50 text-sky-800 font-semibold;
-  }
-
-
-  /* ─── Site footer ────────────────────────────────────── */
-
-  .site-footer {
-    @apply bg-sky-50 text-gray-800 border-t border-sky-100;
-  }
-  .footer-link {
-    @apply inline-flex items-center min-h-[44px] text-sky-800 hover:text-sky-950 underline underline-offset-4 decoration-1 break-words;
-  }
-  .footer-bottom {
-    @apply mt-8 pt-6 border-t border-sky-100 text-center text-sm text-gray-600;
-  }
-
-
-  /* ─── Door icon ──────────────────────────────────────── */
-
-  .door-leaf {
-    transform-box: fill-box;
-    transform-origin: left center;
-  }
-}
-
-/* Menu button: three lines become an X. */
-.menu-bar:nth-child(1) { top: 14px; }
-.menu-bar:nth-child(2) { top: 21px; }
-.menu-bar:nth-child(3) { top: 28px; }
-.menu-button[aria-expanded='true'] .menu-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.menu-button[aria-expanded='true'] .menu-bar:nth-child(2) { opacity: 0; }
-.menu-button[aria-expanded='true'] .menu-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-
-/* ─── Motion (only when the visitor allows it) ─────────── */
-
-@media (prefers-reduced-motion: no-preference) {
-  :is(.btn-primary, .btn-call, .btn-outline):active {
-    transform: scale(0.98);
-  }
-
-  .text-link:hover,
-  .footer-link:hover {
-    text-decoration-thickness: 2px;
-  }
-
-  .nav-link::after {
-    transition: transform 200ms ease-out;
-  }
-
-  /* Door swings slightly open when its button is hovered or focused. */
-  .door-leaf {
-    transition: transform 250ms ease-out;
-  }
-  :is(a, button):hover .door-leaf,
-  :is(a, button):focus-visible .door-leaf {
-    transform: scaleX(0.72) skewY(-5deg);
-  }
-
-  /* One small ring of the phone on hover. */
-  :is(.btn-call, .call-fab):hover svg {
-    animation: ring 450ms ease-in-out 1;
-  }
-  @keyframes ring {
-    0%, 100% { transform: rotate(0); }
-    20% { transform: rotate(-14deg); }
-    45% { transform: rotate(12deg); }
-    70% { transform: rotate(-8deg); }
-  }
-
-  /* Image zoom on hover; wrapper needs overflow-hidden. */
-  .photo-zoom img {
-    transition: transform 400ms ease-out;
-  }
-  .photo-zoom:hover img {
-    transform: scale(1.03);
-  }
-
-  .menu-bar { transition: transform 200ms ease-out, opacity 150ms; }
-
-  .nav-mobile {
-    animation: menu-in 200ms ease-out both;
-  }
-  @keyframes menu-in {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  /* Fade of the main content on client-side navigation (class added by PageChange). */
-  .page-enter {
-    animation: page-in 250ms ease-out both;
-  }
-  @keyframes page-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  /* Gentle rise when an element scrolls into view. Browsers without support just show it. */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: none; }
-    }
+    @apply text-gray-900 decoration-sky-800;
   }
 }

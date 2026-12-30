@@ -6,10 +6,6 @@ export default {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
-      colors: {
-        // The clinic's entrance door. Small accent only.
-        door: { DEFAULT: '#b91c1c', dark: '#991b1b' },
-      },
     },
   },
   plugins: [],
